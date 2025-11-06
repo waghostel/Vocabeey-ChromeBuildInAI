@@ -2,6 +2,11 @@
 
 [ ] Language detection is not display correctly
 [ ] Place Edit paragraph button to right.
+[ ] Organize doucment and folder structure
+[ ] Rewrite Chrome build-in api testing.
+[ ] Edit article應該是同時呈現完整文章
+[ ] 當switching 頁面需要以頁面頂當作header
+[ ] 轉換語言後，Confidence score會是錯誤的
 
 # Medium
 
