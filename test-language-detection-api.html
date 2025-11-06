@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Language Detection API Test</title>
+    <title>Chrome Built-in AI - Language Detection & Translation Test</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -152,11 +152,27 @@
             background: #f8d7da;
             color: #721c24;
         }
+        select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            margin: 5px;
+            background: white;
+        }
+        .translation-result {
+            font-size: 18px;
+            padding: 15px;
+            background: #e8f5e9;
+            border-radius: 4px;
+            margin: 10px 0;
+            border-left: 4px solid #4CAF50;
+        }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>🌍 Chrome Language Detection API Test</h1>
+        <h1>🌍 Chrome Built-in AI - Language Detection & Translation Test</h1>
         
         <div class="test-section">
             <h2>1. API Availability Check</h2>
@@ -178,12 +194,58 @@
         </div>
 
         <div class="test-section">
-            <h2>3. Console Logs</h2>
+            <h2>3. Test Translation API</h2>
+            <p>Translate text between languages:</p>
+            <div>
+                <label>Source Language:</label>
+                <select id="source-lang">
+                    <option value="en">English</option>
+                    <option value="es">Spanish</option>
+                    <option value="fr">French</option>
+                    <option value="de">German</option>
+                    <option value="ja">Japanese</option>
+                    <option value="zh">Chinese</option>
+                </select>
+                <label>Target Language:</label>
+                <select id="target-lang">
+                    <option value="es">Spanish</option>
+                    <option value="en">English</option>
+                    <option value="fr">French</option>
+                    <option value="de">German</option>
+                    <option value="ja">Japanese</option>
+                    <option value="zh">Chinese</option>
+                </select>
+            </div>
+            <textarea id="translate-text" placeholder="Enter text to translate...">Hello, how are you today?</textarea>
+            <br>
+            <button onclick="checkTranslationAvailability()">Check Translation Availability</button>
+            <button onclick="translateText()">Translate</button>
+            <div id="translation-result"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>4. Console Logs</h2>
             <p>Open DevTools Console (F12) to see detailed logs</p>
         </div>
     </div>
 
     <script>
+        /**
+         * Chrome Built-in AI - Language Detection API Test
+         * 
+         * This page tests the Language Detection API which is part of Chrome's Built-in AI.
+         * 
+         * API Structure:
+         * - LanguageDetector: Global API for detecting text language
+         * - Translator: Global API for translating text between languages
+         * 
+         * Note: These are standalone global APIs, not part of window.ai namespace.
+         * 
+         * References:
+         * - https://developer.chrome.com/docs/ai/language-detection
+         * - https://developer.chrome.com/docs/ai/translator-api
+         */
+
         // Sample texts in different languages
         const sampleTexts = {
             en: "Example Domains As described in RFC 2606 and RFC 6761, a number of domains such as example.com and example.org are maintained for documentation purposes. These domains may be used as illustrative examples in documents without prior coordination with us. They are not available for registration or transfer.",
@@ -202,18 +264,14 @@
             
             console.log('=== API Availability Check ===');
             console.log('typeof LanguageDetector:', typeof LanguageDetector);
-            console.log('typeof window.ai:', typeof window.ai);
+            console.log('typeof Translator:', typeof Translator);
             
             const checks = {
                 'LanguageDetector (Global API)': typeof LanguageDetector !== 'undefined',
-                'window.ai': typeof window.ai !== 'undefined',
-                'window.ai.languageModel': typeof window.ai?.languageModel !== 'undefined',
-                'window.ai.summarizer': typeof window.ai?.summarizer !== 'undefined',
-                'window.ai.rewriter': typeof window.ai?.rewriter !== 'undefined',
                 'Translator (Global API)': typeof Translator !== 'undefined'
             };
 
-            let html = '<div class="result info"><h3>API Availability:</h3>';
+            let html = '<div class="result info"><h3>Chrome Built-in AI APIs Availability:</h3>';
             for (const [api, available] of Object.entries(checks)) {
                 const icon = available ? '✅' : '❌';
                 const status = available ? 'Available' : 'Not Available';
@@ -221,9 +279,16 @@
             }
             html += '</div>';
 
+            // Check detailed capabilities for available APIs
             if (checks['LanguageDetector (Global API)']) {
-                html += '<div class="status available">✅ Language Detection API is available!</div>';
-                html += '<p>You can now test language detection below.</p>';
+                try {
+                    // Note: LanguageDetector doesn't have a capabilities() method
+                    // It's available if the global object exists
+                    html += '<div class="status available">✅ Language Detection API is available!</div>';
+                    html += '<p>You can now test language detection below.</p>';
+                } catch (error) {
+                    console.error('Error checking LanguageDetector:', error);
+                }
             } else {
                 html += '<div class="status unavailable">❌ Language Detection API is NOT available</div>';
                 html += '<div class="result error">';
@@ -237,8 +302,8 @@
                 html += '<h4>How to enable:</h4>';
                 html += '<ol>';
                 html += '<li>Go to <code>chrome://flags/</code></li>';
-                html += '<li>Search for "AI" or "Gemini"</li>';
-                html += '<li>Enable relevant flags</li>';
+                html += '<li>Search for "Translator API" or "Language Detection"</li>';
+                html += '<li>Enable: <code>#translation-api</code> and <code>#language-detection-api</code></li>';
                 html += '<li>Restart Chrome</li>';
                 html += '</ol>';
                 html += '</div>';
