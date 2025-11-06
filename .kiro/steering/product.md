@@ -1,31 +1,21 @@
-# Product Overview
+# Product
 
-## Language Learning Chrome Extension
+Language learning Chrome extension that transforms web articles into interactive learning experiences.
 
-A Chrome Extension (Manifest V3) that transforms web articles into interactive language learning experiences using Chrome's built-in AI APIs.
+## Core Features
 
-### Core Purpose
+- Article extraction with clean reading mode
+- Dual highlighting (vocabulary + sentence modes)
+- Interactive learning cards with TTS
+- AI-powered translation and difficulty adaptation
+- Offline-capable with local caching
 
-- Extract and process web articles for language learning
-- Provide vocabulary highlighting and translation
-- Create interactive learning cards with TTS support
-- Enable sentence-level learning with contextual translations
+## Target Users
 
-### Key Features
+Language learners practicing with real-world web content.
 
-- **Clean Reading Mode**: Article extraction and processing with card-based UI
-- **Dual Highlighting System**: Vocabulary mode and sentence mode
-- **AI-Powered Processing**: Chrome Built-in AI APIs with Gemini fallback
-- **Progressive Learning**: Difficulty-based content adaptation
-- **Offline Capability**: Local storage and caching system
+## Approach
 
-### Target Users
-
-Language learners who want to practice with real-world content from web articles.
-
-### Technical Approach
-
-- Full-page takeover in new tab for learning interface
-- Chrome Built-in AI APIs for processing (Summarizer, Translator, Rewriter, Language Detector)
-- Fallback to Gemini API for extended functionality
-- Local-first data storage with privacy focus
+- Full-page learning interface in new tab
+- Chrome Built-in AI with Gemini fallback
+- Local-first storage for privacy
