@@ -2857,13 +2857,14 @@ function showEditToolbar(paragraph: HTMLElement): void {
   const toolbar = document.querySelector('.edit-toolbar') as HTMLElement;
   if (!toolbar) return;
 
-  // Position toolbar below paragraph
-  const rect = paragraph.getBoundingClientRect();
-  toolbar.style.left = `${rect.left}px`;
-  toolbar.style.top = `${rect.bottom + window.scrollY + 8}px`;
-
-  // Show toolbar
+  // Show toolbar first to get dimensions
   toolbar.classList.remove('hidden');
+
+  // Position toolbar below paragraph, aligned to right
+  const rect = paragraph.getBoundingClientRect();
+  const toolbarWidth = toolbar.offsetWidth;
+  toolbar.style.left = `${rect.right + window.scrollX - toolbarWidth}px`;
+  toolbar.style.top = `${rect.bottom + window.scrollY + 8}px`;
 
   // Setup button handlers
   const saveBtn = toolbar.querySelector('.edit-btn-save') as HTMLButtonElement;

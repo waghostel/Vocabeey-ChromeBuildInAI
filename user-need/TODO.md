@@ -1,6 +1,5 @@
 ## High
 
-[ ] Language detection is not display correctly
 [ ] Place Edit paragraph button to right.
 [ ] Organize doucment and folder structure
 [ ] Rewrite Chrome build-in api testing.
